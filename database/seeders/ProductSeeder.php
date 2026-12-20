@@ -9,31 +9,10 @@ use App\Models\Product;
 
 class ProductSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        DB::table('products')->insert([
-            [
-                'image' => 'laptop-asus-rog.jpg',
-                'name' => 'laptop ASUS ROG',
-                'description' => 'laptop gaming performa tinggi',
-                'price' => 15000000,
-                'stock' => 10,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-               'image' => 'mouse-logitech-wireless.jpg',
-                'name' => 'mouse logitech wireless',
-                'description' => 'maouse ergonomis tanpa kabel',
-                'price' => 350000,
-                'stock' => 25,
-                'created_at' => now(),
-                'updated_at' => now() 
-            ],
-        ]);
-        //product::factory()->count(10)->create();
+        Product::factory()->count(50)->create(); 
+        //membuat 50 data produk secara acak menggunakan factory
+        
     }
 }
